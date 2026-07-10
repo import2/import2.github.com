@@ -119,6 +119,20 @@
   
 <h1>Changelog</h1>
 
+<h2>Migration family selection - July 2026</h2>
+
+<ol>
+    <li>
+        <code>POST /imports</code> now accepts an optional <code>family</code> parameter to choose the product family of a migration.
+    </li>
+    <li>
+        <code>GET /tools</code> now accepts an optional <code>family</code> query parameter to filter the list of source tools by family.
+    </li>
+    <li>
+        <code>GET /imports/:id</code> responses now include the migration&#8217;s <code>family</code>.
+    </li>
+</ol>
+
 <h2>Webhook message verification - February 2024</h2>
 
 <p>
