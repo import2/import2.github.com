@@ -224,6 +224,9 @@
             <p>
                 Returns list of tools that are supported as data source for your app.
             </p>
+            <p>
+                Optionally accepts a <code>family</code> query parameter to filter the list to a specific product family (only relevant for destination tools that support more than one family), e.g. <code>?family=helpdesk</code>.
+            </p>
 
             <figure class='code'><div class="highlight"><table><tr><td class="gutter"><pre class="line-numbers"><span class='line-number'>1</span>
 <span class='line-number'>2</span>
@@ -367,6 +370,16 @@
                         false
                     </td>
                 </tr>
+                <tr>
+                    <td>family</td>
+                    <td><em>optional</em></td>
+                    <td>Product family of the migration. Only applicable to destination tools that support more than one family; if omitted, the tool&#8217;s default family is used.</td>
+                    <td>
+                        &#8220;crm&#8221;<br/>
+                        &#8220;helpdesk&#8221;<br/>
+                        &#8220;project_management&#8221;
+                    </td>
+                </tr>
                 </tbody>
             </table>
 
@@ -497,6 +510,7 @@
 <span class='line-number'>8</span>
 <span class='line-number'>9</span>
 <span class='line-number'>10</span>
+<span class='line-number'>11</span>
 </pre></td><td class='code'><pre><code class=''><span class='line'>HTTP/1.1 200 Ok
 </span><span class='line'>Content-Type: application/json
 </span><span class='line'>
@@ -504,6 +518,7 @@
 </span><span class='line'>  "id":"my-import-id",
 </span><span class='line'>  "token":"my-import-unique-token",
 </span><span class='line'>  "status":"Import Completed",
+</span><span class='line'>  "family":"crm",
 </span><span class='line'>  "items":{"accounts":123, "contacts":234},
 </span><span class='line'>  "users":{"source_tool":5, "destination_tool":4, "matched":3}
 </span><span class='line'>}</span></code></pre></td></tr></table></div></figure>
